@@ -16,6 +16,7 @@ junit = "4.13.2"
 kotlin = "2.4.21"
 material3 = "1.12.0-alpha03"
 skie = "0.10.16"
+kmmBridge = "1.2.1"
 
 [libraries]
 # Ktor networking
@@ -52,3 +53,4 @@ composeMultiplatform = { id = "org.jetbrains.compose", version.ref = "composeMul
 composeCompiler = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 kotlinMultiplatform = { id = "org.jetbrains.kotlin.multiplatform", version.ref = "kotlin" }
 skie = { id = "co.touchlab.skie", version.ref = "skie" }
+kmmbridgeGithub = { id = "co.touchlab.kmmbridge.github", version.ref = "kmmBridge" }

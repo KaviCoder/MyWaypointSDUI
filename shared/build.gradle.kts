@@ -8,10 +8,10 @@ plugins {
     alias(libs.plugins.composeCompiler)
     alias(libs.plugins.`kotlinSerialization`)
     alias(libs.plugins.skie)
+    alias(libs.plugins.kmmbridgeGithub)
 }
 
 kotlin {
-    val xcf = XCFramework("Shared")
 
     listOf(
         iosArm64(),
@@ -20,7 +20,6 @@ kotlin {
         iosTarget.binaries.framework {
             baseName = "Shared"
             isStatic = true
-            xcf.add(this)
         }
     }
     android {
