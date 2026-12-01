@@ -1,5 +1,4 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-import org.jetbrains.kotlin.gradle.plugin.mpp.apple.XCFramework
 plugins {
 
     alias(libs.plugins.kotlinMultiplatform)
@@ -73,7 +72,17 @@ kotlin {
         }
     }
 }
+kmmbridge {
 
+    frameworkName.set("Shared")
+    gitHubReleaseArtifacts()
+    spm()
+}
+skie {
+    build {
+        produceDistributableFramework()
+    }
+}
 dependencies {
     androidRuntimeClasspath(libs.compose.uiTooling)
 }
