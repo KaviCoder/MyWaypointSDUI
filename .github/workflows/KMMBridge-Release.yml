@@ -1,0 +1,17 @@
+
+name: KMMBridge Release
+
+on:
+  workflow_dispatch:
+
+jobs:
+  call-publish:
+    uses: ./.github/workflows/Base-Publish.yml
+
+    permissions:
+      contents: write
+      packages: write
+
+    with:
+      build-debug: false
+      publish-tasks: "kmmBridgePublish"
