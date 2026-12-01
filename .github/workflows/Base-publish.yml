@@ -1,0 +1,74 @@
+
+name: Base-Publish
+
+on:
+  workflow_call:
+    inputs:
+      build-debug:
+        description: "Build a debug or release framework"
+        required: true
+        type: boolean
+
+      publish-tasks:
+        description: "Gradle tasks to publish"
+        required: false
+        default: "kmmBridgePublish"
+        type: string
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  kmmbridgepublish:
+    concurrency: kmmbridgepublish-${{ github.repository }}
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository with tags
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - name: Read library version
+        uses: touchlab/read-property@0.2
+        id: versionPropertyValue
+        with:
+          file: ./gradle.properties
+          property: LIBRARY_VERSION
+
+      - name: Setup Java
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Create GitHub Release
+        id: devrelease
+        uses: softprops/action-gh-release@v3
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          tag_name: ${{ steps.versionPropertyValue.outputs.propVal }}
+
+      - name: Build and publish KMP framework
+        run: |
+          ./gradlew ${{ inputs.publish-tasks }} \
+            -PNATIVE_BUILD_TYPE=${{ inputs.build-debug && 'DEBUG' || 'RELEASE' }} \
+            -PGITHUB_ARTIFACT_RELEASE_ID=${{ steps.devrelease.outputs.id }} \
+            -PGITHUB_PUBLISH_TOKEN=${{ secrets.GITHUB_TOKEN }} \
+            -PGITHUB_REPO=${{ github.repository }} \
+            -PENABLE_PUBLISHING=true \
+            --no-daemon --info --stacktrace
+        env:
+          GRADLE_OPTS: -Dkotlin.incremental=false -Dorg.gradle.jvmargs="-Xmx3g -XX:+HeapDumpOnOutOfMemoryError -Dfile.encoding=UTF-8 -XX:MaxMetaspaceSize=512m"
+
+      - name: Update release tag
+        uses: touchlab/ga-update-release-tag@v1.1
+        with:
+          commitMessage: "KMP SPM package release for ${{ steps.versionPropertyValue.outputs.propVal }}"
+          tagMessage: "KMP release version ${{ steps.versionPropertyValue.outputs.propVal }}"
+          tagVersion: ${{ steps.versionPropertyValue.outputs.propVal }}
