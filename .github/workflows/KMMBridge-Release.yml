@@ -6,7 +6,7 @@ on:
 
 jobs:
   call-publish:
-    uses: ./.github/workflows/Base-Publish.yml
+    uses: ./.github/workflows/Base-publish.yml
 
     permissions:
       contents: write
