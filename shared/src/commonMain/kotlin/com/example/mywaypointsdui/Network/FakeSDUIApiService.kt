@@ -27,7 +27,7 @@ class FakeSDUIApiService : SDUIApiService {
           "type": "banner",
           "enabled": true,
           "data": {
-            "title": "Welcome back!",
+            "title": "Welcome back! This is KMP",
             "subtitle": "Find everything for your next project.",
             "imageUrl": "https://example.com/banner.jpg"
           }
@@ -42,12 +42,12 @@ class FakeSDUIApiService : SDUIApiService {
               {
                 "id": "p1",
                 "name": "Cordless Drill",
-                "price": 99.00
+                "price": 100.00
               },
               {
                 "id": "p2",
                 "name": "Tool Set",
-                "price": 49.00
+                "price": 60.00
               }
             ]
           }
